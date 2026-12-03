@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waleed Hassanin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* VOICE: composed, senior, exact — a CV a hiring manager reads in one pass
+   IDEA: an engineering résumé set like a product spec sheet: masthead, key figures, ruled sections
+   PICTURE: full-width name masthead over a blue figures band; a multi-colour timeline that draws itself
+   COLOUR and TYPE: blue #2463eb leads; teal, violet, coral, amber as rotating accents; Space Grotesk + Inter
+   LAYOUT: masthead, figures band, then sticky section index left and content right; stacks under 900px */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0a1020);
+  --soft:light-dark(#f7f9fd,#0f1729);
+  --ink:light-dark(#0b1020,#eef2fb);
+  --muted:light-dark(#525c6e,#9aa8c2);
+  --blue:light-dark(#2463eb,#5b8cff);
+  --blue-ink:light-dark(#1d4ed8,#8fb0ff);
+  --teal:light-dark(#0f766e,#2dd4bf);
+  --violet:light-dark(#6d28d9,#a78bfa);
+  --coral:light-dark(#be123c,#fb7185);
+  --amber:light-dark(#b45309,#fbbf24);
+  --on-blue:#ffffff;
+  --line:light-dark(#e3e8f1,#1e2a44);
+  --ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--c,var(--blue));outline-offset:3px;border-radius:6px}
+
+/* Top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px}
+.mark{display:flex;align-items:center;gap:12px;font:600 15px "Space Grotesk",system-ui,sans-serif;text-decoration:none}
+.mark i{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--ink);color:var(--bg);font-style:normal;font-weight:700;letter-spacing:-.04em}
+.li{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:500;font-size:15px;transition:background .2s,transform .2s var(--ease),box-shadow .2s}
+.li:hover{background:var(--violet);color:#fff;transform:translateY(-2px);box-shadow:0 8px 22px -10px var(--c,var(--blue))}
+.li svg{width:17px;height:17px;fill:currentColor;flex:none}
+
+/* Masthead */
+.mast{padding-top:clamp(28px,6vw,80px);padding-bottom:clamp(28px,4vw,48px)}
+h1{font:700 clamp(46px,9.4vw,124px)/.95 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.045em;margin:0;display:flex;flex-wrap:wrap;column-gap:.24em}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .ln span{display:inline-block}
+.sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px 48px;align-items:end;margin-top:clamp(22px,3vw,36px);padding-top:22px;border-top:1px solid var(--line)}
+.role{font:500 clamp(22px,2.6vw,30px)/1.15 "Space Grotesk",system-ui,sans-serif;margin:0}
+.role small{display:block;font:400 15px/1.5 Inter,system-ui,sans-serif;color:var(--muted);margin-top:6px}
+.profile{margin:0;font-size:17px;color:var(--muted);max-width:60ch}
+.profile b{color:var(--ink);font-weight:500}
+
+/* Figures band */
+.figs{background:var(--c,var(--blue));color:var(--on-blue)}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fig{padding:clamp(22px,3vw,36px) 20px clamp(22px,3vw,36px) 0;border-left:1px solid rgba(255,255,255,.28);padding-left:20px}
+.fig:first-child{border-left:0;padding-left:0}
+.fig b{display:block;font:700 clamp(34px,5vw,58px)/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig span{display:block;margin-top:8px;font-size:14px;opacity:.92}
+
+/* Body grid */
+.main{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;padding-top:clamp(40px,6vw,80px);padding-bottom:40px}
+.index{position:sticky;top:24px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.index a{position:relative;display:flex;align-items:center;min-height:44px;padding-left:18px;color:var(--muted);text-decoration:none;font-weight:500;font-size:15px;transition:color .25s}
+.index a::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--line);transition:transform .3s var(--ease),background .3s}
+.index a:hover{color:var(--blue-ink)}
+.index a.on{color:var(--ink)}
+.index a.on::before{background:var(--c,var(--blue));transform:scale(1.6)}
+
+section.cv{padding-bottom:clamp(44px,6vw,72px);margin-bottom:clamp(44px,6vw,72px);border-bottom:1px solid var(--line)}
+section.cv:last-of-type{border-bottom:0;margin-bottom:0}
+h2{font:600 clamp(28px,3.4vw,40px)/1.05 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 32px;display:flex;align-items:baseline;gap:14px}
+h2 em{font:500 15px Inter,system-ui,sans-serif;font-style:normal;color:var(--muted)}
+
+/* Timeline */
+.tl{position:relative;padding-left:32px}
+.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl::after{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--c,var(--blue));transform-origin:top;transform:scaleY(var(--p,1))}
+.job{position:relative;padding-bottom:36px}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-32px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--c,var(--blue));box-sizing:border-box}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted);margin-bottom:6px}
+.meta .d{color:var(--c,var(--blue-ink));font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+h3{font:600 20px/1.25 "Space Grotesk",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+.org{margin:3px 0 0;color:var(--muted);font-size:15px}
+ul.pts{margin:12px 0 0;padding-left:1.1em;max-width:74ch}
+ul.pts li{margin:5px 0}
+ul.pts li::marker{color:var(--c,var(--blue))}
+
+/* Projects */
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(0,60,30,.45);border-color:color-mix(in srgb,var(--c,var(--blue)) 45%,var(--line))}
+.card.wide{grid-column:1/-1}
+.card .meta{margin-bottom:8px}
+.card ul.pts{font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.tags li{background:color-mix(in srgb,var(--c,var(--blue)) 11%,var(--bg));color:var(--c,var(--blue-ink));border-radius:999px;padding:3px 11px;font-size:13px;font-weight:500}
+
+/* Education */
+.edu{display:grid;gap:0}
+.ed{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 28px;padding:20px 0;border-top:1px solid var(--line)}
+.ed:first-child{border-top:0;padding-top:0}
+.ed .d{color:var(--c,var(--blue-ink));font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ed .d span{display:block;color:var(--muted);font-weight:400}
+.gpa{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gpa span{border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:13px;color:var(--muted)}
+.gpa b{color:var(--ink);font-weight:600}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:28px 36px}
+.skills h3{font-size:16px;margin-bottom:10px}
+.skills .tags{margin:0}
+ul.plain{margin:0;padding-left:1.1em}
+ul.plain li{margin:4px 0}
+ul.plain li::marker{color:var(--c,var(--blue))}
+
+/* Languages */
+.lang{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.lg{border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.lg b{display:flex;justify-content:space-between;font:600 20px "Space Grotesk",system-ui,sans-serif}
+.lg b span{font:500 14px Inter,system-ui,sans-serif;color:var(--muted)}
+.bar{height:6px;border-radius:6px;background:var(--line);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c,var(--blue));border-radius:6px;width:var(--w);transform-origin:left}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;padding-bottom:28px;color:var(--muted);font-size:14px}
+footer a{color:var(--c,var(--blue-ink));text-decoration:none;font-weight:500}
+
+
+/* ---------- Colour mix ---------- */
+.mark i{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff}
+.sub{border-top:0;position:relative}
+.sub::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:4px;
+  background:linear-gradient(90deg,var(--blue) 0 44%,var(--teal) 44% 62%,var(--violet) 62% 80%,var(--coral) 80% 90%,var(--amber) 90% 100%);transform-origin:left}
+.figs{background:linear-gradient(120deg,#1d4ed8 0%,#2463eb 55%,#3b6ff5 100%);color:#fff}
+.figs .wrap{position:relative}
+.fig b::after{content:"";display:block;width:34px;height:4px;border-radius:4px;margin-top:12px;background:var(--fc)}
+.fig:nth-child(1){--fc:#5eead4}.fig:nth-child(2){--fc:#c4b5fd}.fig:nth-child(3){--fc:#fda4af}.fig:nth-child(4){--fc:#fcd34d}
+.fig span{margin-top:10px}
+.fig b.word{font-size:clamp(24px,2.6vw,34px);line-height:1.05;white-space:normal;min-height:1em}
+.tl::after{background:linear-gradient(180deg,var(--blue),var(--violet) 40%,var(--teal) 70%,var(--amber))}
+.job:nth-child(5n+1){--c:var(--blue)}.job:nth-child(5n+2){--c:var(--violet)}.job:nth-child(5n+3){--c:var(--teal)}.job:nth-child(5n+4){--c:var(--coral)}.job:nth-child(5n+5){--c:var(--amber)}
+.card{border-top:4px solid var(--c)}
+.card:nth-child(5n+1){--c:var(--blue)}.card:nth-child(5n+2){--c:var(--teal)}.card:nth-child(5n+3){--c:var(--violet)}.card:nth-child(5n+4){--c:var(--coral)}.card:nth-child(5n+5){--c:var(--amber)}
+.card:hover{box-shadow:0 18px 40px -24px color-mix(in srgb,var(--c) 70%,transparent);border-color:color-mix(in srgb,var(--c) 45%,var(--line));border-top-color:var(--c)}
+.ed:nth-child(1){--c:var(--blue)}.ed:nth-child(2){--c:var(--violet)}.ed:nth-child(3){--c:var(--teal)}
+.skills>div:nth-child(5n+1){--c:var(--blue)}.skills>div:nth-child(5n+2){--c:var(--teal)}.skills>div:nth-child(5n+3){--c:var(--violet)}.skills>div:nth-child(5n+4){--c:var(--coral)}.skills>div:nth-child(5n+5){--c:var(--amber)}
+.skills h3{display:flex;align-items:center;gap:9px}
+.skills h3::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c);flex:none}
+.lg:nth-child(1){--c:var(--blue)}.lg:nth-child(2){--c:var(--teal)}
+.bar i{background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff))}
+h2 em{color:var(--blue-ink);background:color-mix(in srgb,var(--blue) 10%,var(--bg));padding:2px 10px;border-radius:999px;font-size:13px}
+.li:hover{box-shadow:0 8px 22px -10px var(--blue)}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js h1 .ln span{transform:translateY(105%);animation:up .9s var(--ease) forwards}
+  .js h1 .ln:nth-child(2) span{animation-delay:.12s}
+  .js .fade-in{opacity:0;animation:fade .8s var(--ease) .45s forwards}
+  .js .fade-in.d2{animation-delay:.6s}
+  .js .top{opacity:0;animation:fade .6s ease .05s forwards}
+  .js .figs{clip-path:inset(0 100% 0 0);animation:wipe 1s var(--ease) .55s forwards}
+  .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--dl,0s)}
+  .js .rv.in{opacity:1;transform:none}
+  .js .job::before{transform:scale(0);transition:transform .5s var(--ease) .15s}
+  .js .job.in::before{transform:scale(1)}
+  .js .bar i{transform:scaleX(0);transition:transform 1.2s var(--ease) .2s}
+  .js .lg.in .bar i{transform:scaleX(1)}
+  .js .tags li{transition:background .2s,color .2s}
+  .tags li:hover{background:var(--c,var(--blue));color:#fff}
+  .js .sub::before{transform:scaleX(0);animation:grow 1.1s var(--ease) .35s forwards}
+  @keyframes grow{to{transform:scaleX(1)}}
+  @keyframes up{to{transform:none}}
+  @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+}
+
+/* ---------- Responsive ---------- */
+@media(max-width:900px){
+  .main{grid-template-columns:minmax(0,1fr);gap:28px}
+  .index{position:sticky;top:0;z-index:5;flex-direction:row;overflow-x:auto;gap:4px;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1*max(5vw,16px));padding:4px max(5vw,16px)}
+  .index a{flex:none;padding:0 12px}
+  .index a::before{display:none}
+  .index a.on{color:var(--c,var(--blue-ink))}
+  html{scroll-padding-top:64px}
+  .sub{grid-template-columns:minmax(0,1fr)}
+  .figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fig:nth-child(3){border-left:0;padding-left:0}
+  .fig:nth-child(n+3){border-top:1px solid rgba(255,255,255,.28)}
+}
+@media(max-width:600px){
+  .top .li .t{display:none}
+  .top .li{padding:0 13px}
+  .proj{grid-template-columns:minmax(0,1fr)}
+  .ed{grid-template-columns:minmax(0,1fr)}
+  .ed .d span{display:inline;margin-left:8px}
+  .tl{padding-left:26px}
+  .job::before{left:-26px}
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="mark" href="#top" aria-label="Waleed Hassanin"><i>WH</i>Waleed Hassanin</a>
+      <a class="li" href="https://www.linkedin.com/in/waleed-hassanin-962505a1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22V8zm7.5 0h4.37v1.92h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 7v7.45h-4.56v-6.6c0-1.58-.03-3.6-2.2-3.6-2.2 0-2.53 1.72-2.53 3.49v6.71H7.72V8z"/></svg>
+        <span class="t">LinkedIn</span>
+      </a>
+    </div>
+
+    <div class="wrap mast" id="top">
+      <h1><span class="ln"><span>Waleed</span></span><span class="ln"><span>Hassanin</span></span></h1>
+      <div class="sub">
+        <p class="role fade-in">Senior Mobile Developer<small>Waleed Abdel Aziz Ibrahim Mahmoud Hassanin</small></p>
+        <p class="profile fade-in d2"><b>10+ years of Flutter experience</b>, building cross-platform mobile and web apps with Django, Firebase and Laravel backends across healthcare, e-commerce and wellness. MSc in Computer Science, and building software for companies since 2012.</p>
+      </div>
+    </div>
+
+    <div class="figs" aria-label="Key figures">
+      <div class="wrap">
+        <div class="fig"><b data-n="10" data-s="+">10+</b><span>years building with Flutter</span></div>
+        <div class="fig"><b data-n="8">8</b><span>featured apps</span></div>
+        <div class="fig"><b class="word">Faster App Launch</b><span>on the app stores</span></div>
+        <div class="fig"><b>MSc</b><span>Computer Science</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap main">
+    <nav class="index" aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#languages">Languages</a>
+    </nav>
+
+    <main>
+      <!-- EXPERIENCE -->
+      <section class="cv" id="experience">
+        <h2 class="rv">Experience <em>7 roles</em></h2>
+        <div class="tl">
+          <article class="job rv">
+            <div class="meta"><span class="d">2022 – Present</span><span>Remote · United Kingdom</span></div>
+            <h3>Flutter Developer (Web &amp; Mobile)</h3>
+            <p class="org">Snowflake Online Store</p>
+            <ul class="pts">
+              <li>Designed and developed a cross-platform e-commerce solution (mobile and web) with Flutter and Flutter Web.</li>
+              <li>Built a scalable front end with product browsing, filtering, cart, checkout and order history.</li>
+              <li>Integrated a Django REST API and MySQL database for backend logic and product management.</li>
+              <li>Deployed the web app on a Linux cloud server with SSL and Stripe payments.</li>
+              <li>Implemented real-time order status updates and customer notifications via Firebase.</li>
+              <li>Focused on responsive design, accessibility and internationalization for a global user base.</li>
+            </ul>
+          </article>
+
+          <article class="job rv">
+            <div class="meta"><span class="d">08/2024 – 02/2026</span><span>On site &amp; remote · Cairo</span></div>
+            <h3>Flutter Developer (Mobile)</h3>
+            <p class="org">JTech · Care Hub</p>
+            <ul class="pts">
+              <li>Developed a mobile app that brings trusted caregivers and healthcare services directly to the homes of people who can’t easily visit hospitals.</li>
+              <li>Built the Flutter front end with time-slot booking, service filtering and notifications.</li>
+              <li>Integrated a custom PHP backend for business logic and appointment data.</li>
+              <li>Implemented secure user authentication, account management and payments.</li>
+              <li>Coordinated with designers, backend developers and testers to meet project milestones.</li>
+            </ul>
+          </article>
+
+          <article class="job rv">
+            <div class="meta"><span class="d">08/2024 – 08/2025</span><span>On site &amp; remote · Cairo</span></div>
+            <h3>Flutter Developer (Mobile)</h3>
+            <p class="org">JTech · Mojo</p>
+            <ul class="pts">
+              <li>Developed a spa and wellness booking app that lets customers browse services and schedule appointments.</li>
+              <li>Built the Flutter front end with time-slot booking, service filtering and notifications.</li>
+              <li>Integrated a custom PHP backend for business logic and appointment data.</li>
+              <li>Implemented secure user authentication, account management and payments.</li>
+              <li>Coordinated with designers, backend developers and testers to meet project milestones.</li>
+            </ul>
+          </article>
+
+          <article class="job rv">
+            <div class="meta"><span class="d">09/2023 – 04/2024</span><span>On site · Cairo</span></div>
+            <h3>AI Instructor</h3>
+            <p class="org">AI Courses</p>
+            <ul class="pts">
+              <li>Taught introduction to Python and introduction to data analysis.</li>
+              <li>Explained machine learning and deep learning concepts.</li>
+            </ul>
+          </article>
+
+          <article class="job rv">
+            <div class="meta"><span class="d">01/2021 – 01/2022</span><span>Remote · Cairo</span></div>
+            <h3>Flutter Developer (Mobile)</h3>
+            <p class="org">VA Computing</p>
+            <ul class="pts">
+              <li>Contributed to the SafeToNet app, focused on digital wellbeing and child safety online.</li>
+              <li>Built a responsive, secure Flutter UI and implemented real-time content monitoring features.</li>
+              <li>Integrated Firebase for authentication, cloud messaging and secure data syncing across devices.</li>
+              <li>Connected RESTful APIs with backend developers and ensured end-to-end encryption of sensitive data.</li>
+              <li>Reduced app launch time by 30% through efficient state management (Provider/BLoC).</li>
+              <li>Tested and debugged across Android and iOS for a smooth user experience.</li>
+            </ul>
+          </article>
+
+          <article class="job rv">
+            <div class="meta"><span class="d">2018 – 2020</span><span>Remote · Cairo</span></div>
+            <h3>Flutter Developer (Mobile)</h3>
+            <p class="org">Freelance</p>
+            <ul class="pts">
+              <li>Delivered multiple cross-platform mobile apps for clients in real estate, health and retail using Flutter and Firebase/Django.</li>
+              <li>Worked directly with clients to gather requirements, and maintained apps after deployment.</li>
+              <li>Deployed backend services on Heroku and integrated third-party tools such as Stripe.</li>
+            </ul>
+          </article>
+
+          <article class="job rv">
+            <div class="meta"><span class="d">2012 – 2020</span><span>On site &amp; remote · Mokattam</span></div>
+            <h3>Software Developer</h3>
+            <p class="org">Digital Solution Egypt</p>
+            <ul class="pts">
+              <li>Developed software systems for companies.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="cv" id="projects">
+        <h2 class="rv">Projects <em>8 apps</em></h2>
+        <div class="proj">
+          <article class="card wide rv">
+            <div class="meta"><span class="d">2024</span><span>Android · iOS · Web</span></div>
+            <h3>Mama Care Hub</h3>
+            <ul class="pts">
+              <li>Cross-platform maternal health app built with Flutter and Flutter Web, covering conception, pregnancy, baby and child development, health trackers, appointments, reminders, shopping and educational content.</li>
+              <li>Health tools: ovulation tracking, fertility calendar, pregnancy weeks, baby milestones, water intake, weight, symptoms, contraction timer, kick counter and notes.</li>
+              <li>Django REST Framework backend with MySQL for secure authentication, personalized health records and scalable APIs.</li>
+              <li>OpenAI assistant for personalized pregnancy, fertility, parenting and child-development guidance, with subscription-based access and usage limits.</li>
+              <li>Subscriptions through Google Play Billing and Apple In-App Purchases (StoreKit); Stripe for the built-in mother-and-baby marketplace.</li>
+              <li>Firebase Cloud Messaging for reminders, appointments, subscription updates, promotions and health alerts.</li>
+              <li>Deployed on Linux cloud with Nginx/Apache, SSL, Celery and Redis; English and Arabic localization across mobile, tablet and web.</li>
+            </ul>
+            <ul class="tags"><li>Flutter</li><li>Django REST</li><li>MySQL</li><li>OpenAI</li><li>Stripe</li><li>StoreKit</li><li>FCM</li><li>Celery</li><li>Redis</li></ul>
+          </article>
+
+          <article class="card rv">
+            <div class="meta"><span class="d">12/2025 – 02/2026</span><span>Mobile app</span></div>
+            <h3>Care Hub</h3>
+            <ul class="pts">
+              <li>Healthcare app connecting patients with home-based medical and caregiving services, without visiting a hospital.</li>
+              <li>Accessible Flutter interface for patients, caregivers and healthcare providers.</li>
+              <li>Laravel REST APIs for user management, caregiver availability, service requests and secure transactions.</li>
+              <li>Real-time booking, caregiver matching, scheduling, and patient profiles with medical history.</li>
+              <li>Tested, debugged and deployed on Android and iOS.</li>
+            </ul>
+            <ul class="tags"><li>Flutter</li><li>Laravel APIs</li><li>Android</li><li>iOS</li></ul>
+          </article>
+
+          <article class="card rv" style="--dl:.08s">
+            <div class="meta"><span class="d">08/2024 – 04/2025</span><span>Mobile app</span></div>
+            <h3>Mojo Well</h3>
+            <ul class="pts">
+              <li>Spa and wellness booking app: browse services, view availability and schedule appointments.</li>
+              <li>Flutter interface with real-time booking and push notifications.</li>
+              <li>Laravel REST APIs for service management, user profiles and secure payments.</li>
+              <li>Calendar and time-slot components, authentication and service history.</li>
+              <li>Tested, debugged and deployed on Android and iOS.</li>
+            </ul>
+            <ul class="tags"><li>Flutter</li><li>Laravel APIs</li><li>Payments</li></ul>
+          </article>
+
+          <article class="card rv">
+            <div class="meta"><span class="d">01/2022 – Present</span><span>Web &amp; mobile</span></div>
+            <h3>Snowflake Online Store</h3>
+            <ul class="pts">
+              <li>Full-featured e-commerce platform for mobile and web using Flutter and Flutter Web.</li>
+              <li>Browsing, filtering, cart, authentication, order history and checkout.</li>
+              <li>Django REST API with MySQL; deployed on Linux cloud with SSL and custom domain.</li>
+              <li>Stripe multi-currency payments and FCM notifications for orders and promotions.</li>
+              <li>Responsive, internationalized UI for any device.</li>
+            </ul>
+            <ul class="tags"><li>Flutter Web</li><li>Django REST</li><li>MySQL</li><li>Stripe</li><li>FCM</li></ul>
+          </article>
+
+          <article class="card rv" style="--dl:.08s">
+            <div class="meta"><span class="d">10/2021 – 12/2021</span><span>Mobile app</span></div>
+            <h3>Coupon App</h3>
+            <ul class="pts">
+              <li>Promotional coupon app that customers redeem for discounts on products and services.</li>
+              <li>Flutter UI with coupon browsing, category filters and redemption tracking.</li>
+              <li>Django REST APIs for users, coupon codes, redemption limits and expiry, backed by MySQL.</li>
+              <li>Real-time notifications for new or expiring offers; secure authentication and access control.</li>
+            </ul>
+            <ul class="tags"><li>Flutter</li><li>Django REST</li><li>MySQL</li></ul>
+          </article>
+
+          <article class="card rv">
+            <div class="meta"><span class="d">07/2020 – 11/2020</span><span>Mobile app · Beta</span></div>
+            <h3>Incubator App (Medical)</h3>
+            <ul class="pts">
+              <li>Tracks and manages patient records in neonatal incubator care.</li>
+              <li>Responsive Flutter UI tailored for healthcare professionals.</li>
+              <li>Secure Django APIs with MySQL; deployed on Heroku with PostgreSQL compatibility.</li>
+              <li>Role-based access for doctors and nurses; HIPAA-aligned data handling.</li>
+            </ul>
+            <ul class="tags"><li>Flutter</li><li>Django</li><li>MySQL</li><li>Heroku</li></ul>
+          </article>
+
+          <article class="card rv" style="--dl:.08s">
+            <div class="meta"><span class="d">01/2020 – 05/2020</span><span>Mobile app · Beta</span></div>
+            <h3>Market App</h3>
+            <ul class="pts">
+              <li>Mobile e-commerce platform for browsing, searching and buying products.</li>
+              <li>Django REST API for listings, accounts, cart and orders; MySQL on Heroku.</li>
+              <li>Real-time order tracking, push notifications and secure sign-up/login.</li>
+              <li>Cross-platform on Android and iOS.</li>
+            </ul>
+            <ul class="tags"><li>Flutter</li><li>Django REST</li><li>MySQL</li><li>Heroku</li></ul>
+          </article>
+
+          <article class="card wide rv">
+            <div class="meta"><span class="d">2018 – 2019</span><span>Mobile app · Beta</span></div>
+            <h3>Triumph (Real Estate)</h3>
+            <ul class="pts">
+              <li>Real estate app for browsing, searching and viewing property listings in real time.</li>
+              <li>Firebase Authentication, Firestore and Firebase Storage for accounts, data and image uploads.</li>
+              <li>Responsive Flutter UI with clean architecture and state management; push notifications for new listings.</li>
+              <li>Optimized for both Android and iOS.</li>
+            </ul>
+            <ul class="tags"><li>Flutter</li><li>Firebase</li><li>Firestore</li></ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="cv" id="education">
+        <h2 class="rv">Education</h2>
+        <div class="edu">
+          <article class="ed rv">
+            <div class="d">2012 – 2018<span>Master’s</span></div>
+            <div>
+              <h3>Faculty of Computer Science</h3>
+              <p class="org">Arab Academy for Science, Technology and Maritime Transport</p>
+              <div class="gpa"><span>GPA <b>3.6</b> / 4.0</span><span>Cumulative grade: <b>Excellent</b></span></div>
+            </div>
+          </article>
+          <article class="ed rv">
+            <div class="d">2008 – 2012<span>Bachelor’s</span></div>
+            <div>
+              <h3>Faculty of Computer Science</h3>
+              <p class="org">Modern University for Technology and Information</p>
+              <div class="gpa"><span>GPA <b>3.65</b> / 4.0</span><span>Cumulative grade: <b>Excellent</b></span><span>Graduation project: <b>Excellent</b></span></div>
+            </div>
+          </article>
+          <article class="ed rv">
+            <div class="d">2005 – 2008<span>High school</span></div>
+            <div>
+              <h3>American Diploma</h3>
+              <p class="org">Sheraton Heliopolis School</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="cv" id="skills">
+        <h2 class="rv">Skills</h2>
+        <div class="skills">
+          <div class="rv"><h3>Front end</h3><ul class="tags"><li>Flutter</li><li>Flutter Web</li><li>Dart</li><li>iOS</li><li>Android</li><li>Swift</li><li>Kotlin</li></ul></div>
+          <div class="rv" style="--dl:.06s"><h3>Web</h3><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
+          <div class="rv" style="--dl:.12s"><h3>State management</h3><ul class="tags"><li>Provider</li><li>BLoC</li><li>GetX</li><li>Riverpod</li></ul></div>
+          <div class="rv"><h3>Local storage</h3><ul class="tags"><li>Hive</li><li>SQL</li><li>Shared Preferences</li></ul></div>
+          <div class="rv" style="--dl:.06s"><h3>Architecture</h3><ul class="tags"><li>MVC</li><li>MVVM</li></ul></div>
+          <div class="rv" style="--dl:.12s"><h3>Backend</h3><ul class="tags"><li>Django</li><li>Django APIs</li></ul></div>
+          <div class="rv"><h3>Servers</h3><ul class="tags"><li>VPS (Contabo)</li><li>Firebase</li><li>Supabase</li><li>MongoDB</li></ul></div>
+          <div class="rv" style="--dl:.06s"><h3>DevOps &amp; deployment</h3><ul class="tags"><li>Heroku</li><li>Linux</li><li>SSL</li></ul></div>
+          <div class="rv" style="--dl:.12s"><h3>Third-party integrations</h3><ul class="tags"><li>Stripe</li><li>OpenAI</li></ul></div>
+          <div class="rv"><h3>Version control</h3><ul class="tags"><li>Git</li><li>GitHub</li></ul></div>
+          <div class="rv" style="--dl:.06s"><h3>Task management</h3><ul class="tags"><li>ClickUp</li><li>Jira</li></ul></div>
+          <div class="rv" style="--dl:.12s"><h3>Testing</h3><ul class="tags"><li>Unit testing</li><li>Widget testing</li><li>Integration testing</li></ul></div>
+          <div class="rv"><h3>Personal qualities</h3><ul class="tags"><li>Energetic</li><li>Hardworking</li><li>Communicative</li></ul></div>
+          <div class="rv" style="--dl:.06s">
+            <h3>Communication &amp; organization</h3>
+            <ul class="plain">
+              <li>Eager to learn</li>
+              <li>Works well under pressure</li>
+              <li>Communicates with the team toward a shared objective</li>
+              <li>Solves problems based on the required tasks</li>
+              <li>Hardworking and responsible</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- LANGUAGES -->
+      <section class="cv" id="languages">
+        <h2 class="rv">Languages</h2>
+        <div class="lang">
+          <div class="lg rv"><b>Arabic <span>Native</span></b><div class="bar"><i style="--w:100%"></i></div></div>
+          <div class="lg rv" style="--dl:.08s"><b>English <span>Proficient</span></b><div class="bar"><i style="--w:82%"></i></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <span>Waleed Hassanin · Senior Mobile Developer</span>
+      <a href="https://www.linkedin.com/in/waleed-hassanin-962505a1/" target="_blank" rel="noopener noreferrer">linkedin.com/in/waleed-hassanin-962505a1</a>
+    </div>
+  </footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = document.querySelectorAll('.rv');
+
+  // Scroll reveal
+  if (!('IntersectionObserver' in window) || reduce) {
+    items.forEach(el => el.classList.add('in'));
+  } else {
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(el => revealObs.observe(el));
+  }
+
+  // Count-up figures
+  const counters = document.querySelectorAll('.fig b[data-n]');
+  const runCount = el => {
+    const n = +el.dataset.n, s = el.dataset.s || '', t0 = performance.now(), dur = 1400;
+    const step = t => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(n * e) + s;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (!reduce) {
+    counters.forEach(el => { el.textContent = '0' + (el.dataset.s || ''); });
+    setTimeout(() => counters.forEach(runCount), 900);
+  }
+
+  // Timeline progress line
+  const tl = document.querySelector('.tl');
+  const updateLine = () => {
+    if (!tl || reduce) return;
+    const r = tl.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.max(0, Math.min(1, (vh * 0.7 - r.top) / r.height));
+    tl.style.setProperty('--p', p.toFixed(3));
+  };
+
+  // Active section in index
+  const links = [...document.querySelectorAll('.index a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const updateNav = () => {
+    let cur = 0;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.35) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  };
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { updateLine(); updateNav(); ticking = false; });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  updateLine(); updateNav();
+}
+</script>
+</body>
+</html>
