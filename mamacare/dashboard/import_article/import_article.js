@@ -22,6 +22,7 @@
     saveUncertain:'The import could not be confirmed. Check the article records before trying again.',
   });
   const ar = {
+    importInformation:'استيراد المعلومات',
     articles:'المقالات',
     skip:'انتقل إلى المحتوى', adminWorkspace:'مساحة الإدارة', workspace:'مساحة العمل', language:'اللغة',
     importProducts:'استيراد المنتجات', pregnancyWeeks:'أسابيع الحمل', importArticle:'استيراد مقال',

@@ -26,6 +26,7 @@
     noInformation:'No information available.', copyText:'Copy text', copied:'Copied!', copyFailed:'Could not copy. Select the text and copy it manually.',
   });
   const ar = {
+    importInformation:'استيراد المعلومات',
     articles:'المقالات',
     importArticle:'استيراد مقال',
     skip:'انتقل إلى المحتوى', adminWorkspace:'مساحة الإدارة', workspace:'مساحة العمل', language:'اللغة', importProducts:'استيراد المنتجات',

@@ -22,6 +22,7 @@
     results:'{shown} of {total} languages',
   });
   const ar = {
+    importInformation:'استيراد المعلومات',
     articles:'المقالات',
     importArticle:'استيراد مقال',
     pregnancyWeeks:'أسابيع الحمل',

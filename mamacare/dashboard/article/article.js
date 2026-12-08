@@ -43,6 +43,7 @@
     viewAsPost:'View as post', showFields:'Show fields', socialMediaPost:'Social media post',
   });
   const ar = {
+    importInformation:'استيراد المعلومات',
     skip:'انتقل إلى المحتوى', adminWorkspace:'مساحة الإدارة', workspace:'مساحة العمل', language:'اللغة', importProducts:'استيراد المنتجات',
     pregnancyWeeks:'أسابيع الحمل', importArticle:'استيراد مقال', articles:'المقالات', careTitle:'قليل من الرعاية، وأثر كبير.',
     careText:'صُمّم بعناية لكل خطوة في رحلة الأمومة.', admin:'مدير المتجر', dashboard:'لوحة التحكم', footer:'صُنع بعناية، لمن يمنحون الرعاية.',
